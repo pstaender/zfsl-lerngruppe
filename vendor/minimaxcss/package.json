@@ -1,0 +1,24 @@
+{
+  "name": "minimaxcss",
+  "version": "0.1.3",
+  "description": "Minimal css effort with maximum layout outcome",
+  "main": "minimax.mjs",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pstaender/minimaxcss.git"
+  },
+  "keywords": [
+    "css",
+    "framework",
+    "reset"
+  ],
+  "author": "Philipp Staender",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/pstaender/minimaxcss/issues"
+  },
+  "homepage": "https://github.com/pstaender/minimaxcss#readme"
+}
