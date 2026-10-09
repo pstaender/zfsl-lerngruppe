@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Was wächst in eurem Klassenzimmer?</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/minimaxcss@0.1.3/minimax-starter.css">
+<style>
+/* Basis: minimaxCSS (minimax-starter.css). Hier nur Farben und spielspezifische Bausteine. */
+/* Layout: eine ruhige Spalte, Fragen als Zeilen mit Auswahl-Chips; Ergebnis als Vollbild-Ebene für die Projektion */
+:root {
+  --bg: #f5f7f3;
+  --surface: #ffffff;
+  --ink: #18231c;
+  --muted: #5d6b62;
+  --line: #dde4dc;
+  --accent: #2c7a4b;
+  --accent-ink: #ffffff;
+  --accent-soft: #e2efe5;
+  --warn: #9a5b12;
+  --warn-soft: #fbf0df;
+  --c-bloom: #b4547a;
+  --c-veg: #2c7a4b;
+  --c-fruit: #c0473a;
+  --c-herb: #2a7d7b;
+  --font-display: var(--font-family);
+  --font-body: var(--font-family);
+  --border-radius: 6px;
+  --radius: var(--border-radius);
+  /* minimax-Variablen auf die Projektfarben legen */
+  --accent-color: var(--ink);
+  --accent-text-color: var(--bg);
+  --active-color: var(--accent);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111713; --surface: #182019; --ink: #e7eee8; --muted: #9aaa9f; --line: #2a352d;
+    --accent: #6cc58f; --accent-ink: #0d1a12; --accent-soft: #1d3326;
+    --warn: #e7b066; --warn-soft: #2e2416;
+    --c-bloom: #e08aac; --c-veg: #6cc58f; --c-fruit: #ec8a7c; --c-herb: #6cc7c4;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111713; --surface: #182019; --ink: #e7eee8; --muted: #9aaa9f; --line: #2a352d;
+  --accent: #6cc58f; --accent-ink: #0d1a12; --accent-soft: #1d3326;
+  --warn: #e7b066; --warn-soft: #2e2416;
+  --c-bloom: #e08aac; --c-veg: #6cc58f; --c-fruit: #ec8a7c; --c-herb: #6cc7c4;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 860px; width: 100%; margin: 0 auto; padding-inline: 20px; padding-block: 40px 96px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.15; text-wrap: balance; margin: 0; letter-spacing: -0.02em; }
+p { margin: 0; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Kopf */
+.eyebrow { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+header { display: grid; gap: 14px; margin-bottom: 28px; }
+header h1 { font-size: clamp(2rem, 5vw, 3rem); }
+.task { color: var(--muted); max-width: 62ch; font-size: 1.05rem; }
+
+/* Navigation */
+nav { display: flex; gap: 4px; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); width: fit-content; max-width: 100%; margin-bottom: 36px; }
+nav button { border: 0; background: none; outline: none; padding: 8px 18px; border-radius: var(--radius); cursor: pointer; color: var(--muted); }
+nav button[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+
+/* Spiel */
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-bottom: 8px; }
+.progress { display: flex; align-items: center; gap: 12px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.track { width: 140px; height: 6px; background: var(--line); border-radius: var(--radius); overflow: hidden; }
+.track i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s ease; }
+.switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; color: var(--muted); font-size: 0.95rem; user-select: none; }
+.switch input { appearance: none; width: 36px; height: 20px; border-radius: var(--radius); background: var(--line); position: relative; cursor: pointer; margin: 0; transition: background .2s; }
+.switch input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--surface); transition: transform .2s; }
+.switch input:checked { background: var(--accent); }
+.switch input:checked::after { transform: translateX(16px); }
+
+.questions { display: grid; }
+.q { display: grid; grid-template-columns: 2.2rem 1fr; gap: 4px 12px; padding-block: 22px; border-top: 1px solid var(--line); }
+.q[hidden] { display: none; }
+.q .num { font-family: var(--font-display); color: var(--muted); font-size: 1.1rem; padding-top: 1px; font-variant-numeric: tabular-nums; }
+.q.done .num { color: var(--accent); }
+.q h3 { font-size: 1.2rem; font-weight: 600; }
+.q .hint { font-size: 0.85rem; color: var(--muted); margin-left: 6px; font-family: var(--font-body); }
+.chips { grid-column: 2; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; min-width: 0; }
+.chip {
+  border: 1px solid var(--line); background: var(--surface); line-height: 1.4; font-size: 1rem; border-radius: var(--radius);
+  padding: 8px 16px; cursor: pointer; transition: border-color .15s, background .15s, color .15s;
+}
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end; padding-top: 24px; border-top: 1px solid var(--line); }
+.btn { border: 1px solid var(--line); background: var(--surface); padding: 10px 20px; font-size: 1rem; border-radius: var(--radius); cursor: pointer; }
+.btn:hover { border-color: var(--ink); }
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 700; }
+.btn.primary:disabled { opacity: .35; cursor: not-allowed; }
+.note { color: var(--muted); font-size: 0.92rem; margin-top: 14px; text-align: right; }
+
+/* Ergebnis-Ebene */
+.overlay { position: fixed; inset: 0; background: var(--bg); overflow-y: auto; z-index: 10; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.overlay .wrap { padding-block: 48px 64px; }
+.searching { min-height: 70vh; display: grid; place-content: center; justify-items: center; gap: 28px; text-align: center; }
+.searching p { font-family: var(--font-display); font-size: clamp(1.4rem, 3.5vw, 2rem); }
+.sprout { width: 64px; height: 80px; position: relative; }
+.sprout .stem { position: absolute; left: 31px; bottom: 6px; width: 3px; height: 60px; background: var(--accent); border-radius: 2px; transform-origin: bottom; animation: grow 1.6s ease-out forwards; }
+.sprout .leaf { position: absolute; width: 22px; height: 12px; background: var(--accent); border-radius: 0 100% 0 100%; opacity: 0; animation: pop .5s ease-out forwards; }
+.sprout .l1 { left: 34px; top: 22px; animation-delay: .9s; }
+.sprout .l2 { left: 9px; top: 34px; transform: scaleX(-1); animation-delay: 1.15s; }
+.sprout .soil { position: absolute; bottom: 0; left: 0; right: 0; height: 6px; background: var(--line); border-radius: 3px; }
+@keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes pop { from { opacity: 0; } to { opacity: 1; } }
+
+.advisor { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+.avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--accent-soft); display: grid; place-items: center; flex: none; }
+.avatar svg { width: 26px; height: 26px; }
+.advisor p { font-size: 1.15rem; }
+.advisor b { font-family: var(--font-display); }
+
+.result { display: grid; grid-template-columns: auto 1fr; gap: 24px 28px; align-items: start; }
+.mono {
+  width: 96px; height: 96px; border-radius: 24px; display: grid; place-items: center;
+  font-family: var(--font-display); font-size: 2.8rem; font-weight: 700; color: var(--cat);
+  background: color-mix(in srgb, var(--cat) 14%, var(--surface));
+}
+.mono.small { width: 44px; height: 44px; border-radius: 12px; font-size: 1.3rem; }
+.result-main { display: grid; gap: 16px; min-width: 0; }
+.result h2 { font-size: clamp(2.2rem, 6vw, 3.4rem); }
+.score { display: flex; align-items: center; gap: 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.dots { display: flex; gap: 4px; }
+.dots i { display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.dots i.on { background: var(--accent); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 0.85rem; padding: 3px 10px; border-radius: var(--radius); background: var(--accent-soft); color: var(--ink); }
+.why { font-size: 1.1rem; max-width: 60ch; }
+.callout { padding: 14px 18px; border-radius: var(--radius); background: var(--warn-soft); color: var(--ink); max-width: 60ch; }
+.callout strong { color: var(--warn); display: block; margin-bottom: 4px; }
+.callout ul { margin: 6px 0 0; padding-left: 1.1rem; }
+.plain-note { color: var(--muted); font-size: 0.95rem; max-width: 60ch; }
+
+.section-label { margin-top: 44px; margin-bottom: 12px; }
+.choice-sum { display: flex; flex-wrap: wrap; gap: 6px; }
+.choice-sum span { font-size: 0.85rem; padding: 3px 10px; border-radius: var(--radius); border: 1px solid var(--line); color: var(--muted); }
+
+.alts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.alt { display: flex; gap: 14px; align-items: center; text-align: left; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); cursor: pointer; }
+.alt:hover { border-color: var(--accent); }
+.alt div { min-width: 0; }
+.alt b { font-family: var(--font-display); font-size: 1.1rem; display: block; }
+.alt span { color: var(--muted); font-size: 0.88rem; }
+.result-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+
+/* Ablauf & Diskussion */
+.view h2 { font-size: 1.8rem; margin-bottom: 8px; }
+.lead { color: var(--muted); max-width: 62ch; margin-bottom: 28px; }
+.steps { list-style: none; padding: 0; margin: 0; display: grid; }
+.steps li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 16px; padding-block: 18px; border-top: 1px solid var(--line); }
+.steps .min { font-family: var(--font-display); font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+.steps p { min-width: 0; }
+.steps b { display: block; }
+.steps span { color: var(--muted); }
+
+.timer { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 32px; padding: 22px 24px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.timer .t { font-family: var(--font-display); font-size: 2.6rem; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 5ch; }
+.timer .t.end { color: var(--warn); }
+.timer .lbl { color: var(--muted); flex: 1 1 180px; }
+.timer .ctrl { display: flex; gap: 8px; }
+
+.insight { margin-top: 32px; padding-left: 18px; border-left: 3px solid var(--accent); max-width: 62ch; }
+.insight b { display: block; margin-bottom: 4px; }
+
+.criteria { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 32px; }
+.criteria div { padding-block: 16px; border-top: 1px solid var(--line); }
+.criteria b { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; display: block; margin-bottom: 2px; }
+.criteria span { color: var(--muted); }
+blockquote { margin: 40px 0 0; padding: 22px 24px; background: var(--accent-soft); font-family: var(--font-display); font-size: clamp(1.4rem, 3.5vw, 1.9rem); line-height: 1.3; max-width: 34ch; text-wrap: balance; }
+blockquote cite { display: block; margin-top: 10px; font-family: var(--font-body); font-style: normal; font-size: 0.9rem; color: var(--muted); }
+
+footer { margin-top: 64px; color: var(--muted); font-size: 0.85rem; }
+
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .wrap { padding-inline: 16px; padding-block: 28px 72px; }
+  .q { grid-template-columns: 1.6rem 1fr; }
+  .result { grid-template-columns: 1fr; }
+  .mono { width: 72px; height: 72px; font-size: 2.1rem; border-radius: 18px; }
+  .steps li { grid-template-columns: 1fr; gap: 2px; }
+  .actions { justify-content: stretch; }
+  .actions .btn { flex: 1; }
+  .note { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <header>
+    <span class="eyebrow">Einstiegsspiel · Projekt Lerngruppe · ZfsL Köln</span>
+    <h1>Was wächst in eurem Klassenzimmer?</h1>
+    <p class="task">Stellt euch vor, ihr möchtet mit eurer Klasse ein eigenes Pflanzprojekt starten. Ihr dürft entscheiden, was angebaut wird! Wählt die Bedingungen und Eigenschaften aus, die euch wichtig sind, und überlegt, welche Pflanzen dazu passen könnten.</p>
+  </header>
+
+  <nav role="tablist" aria-label="Bereiche">
+    <button role="tab" id="tab-spiel" aria-selected="true" data-view="spiel">Spiel</button>
+    <button role="tab" id="tab-ablauf" aria-selected="false" data-view="ablauf">Ablauf</button>
+    <button role="tab" id="tab-diskussion" aria-selected="false" data-view="diskussion">Diskussion</button>
+  </nav>
+
+  <!-- Spiel -->
+  <section class="view" id="view-spiel">
+    <div class="bar">
+      <div class="progress"><div class="track"><i id="progress-fill"></i></div><span id="progress-text">0 von 7</span></div>
+      <label class="switch" for="short-mode"><input type="checkbox" id="short-mode"> Kurzversion mit 5 Fragen</label>
+    </div>
+    <div class="questions" id="questions"></div>
+    <div class="actions">
+      <button class="btn" id="reset">Zurücksetzen</button>
+      <button class="btn primary" id="suggest" disabled>Pflanzen vorschlagen</button>
+    </div>
+    <p class="note" id="suggest-note">Wählt mindestens eine Antwort aus.</p>
+  </section>
+
+  <!-- Ablauf -->
+  <section class="view" id="view-ablauf" hidden>
+    <h2>Ablauf im Seminar</h2>
+    <p class="lead">Etwa 5–7 Minuten. Für einen kompakten Einstieg reicht die Kurzversion mit fünf Entscheidungen: Jahreszeit, Samen oder Zwiebeln, Lebensdauer, Pflanzenart und gewünschter Nutzen.</p>
+    <ol class="steps">
+      <li><span class="min">1 Min.</span><p><b>Projektauftrag vorstellen</b><span>Die Aufgabenstellung vorlesen und das Spiel kurz zeigen.</span></p></li>
+      <li><span class="min">2–3 Min.</span><p><b>Kriterien in Kleingruppen wählen</b><span>Jede Gruppe einigt sich auf eine Auswahl und notiert erste Pflanzenideen.</span></p></li>
+      <li><span class="min">2 Min.</span><p><b>Auswahl vorstellen</b><span>Jede Gruppe nennt ihre Kriterien, lässt sich eine Pflanze vorschlagen und vergleicht sie mit den eigenen Ideen.</span></p></li>
+      <li><span class="min">1 Min.</span><p><b>Überleitung zum eigenen Projekt</b><span>„Und vor genau diesen Entscheidungen standen auch wir …“</span></p></li>
+    </ol>
+
+    <div class="timer">
+      <span class="t" id="timer-display">3:00</span>
+      <span class="lbl">Timer für die Gruppenphase</span>
+      <span class="ctrl">
+        <button class="btn" id="timer-toggle">Start</button>
+        <button class="btn" id="timer-reset">Zurücksetzen</button>
+      </span>
+    </div>
+
+    <div class="insight">
+      <b>Didaktische Feinheit</b>
+      <p>Die Teilnehmenden dürfen zuerst ihre Wünsche äußern, auch wenn diese nicht zur gewählten Jahreszeit passen. Daraus entsteht die eigentliche Frage: Was ist unter den gegebenen Bedingungen überhaupt realisierbar? Das Spiel zeigt dafür bei jeder Auswahl, welche Bedingung sich ändern müsste.</p>
+    </div>
+  </section>
+
+  <!-- Diskussion -->
+  <section class="view" id="view-diskussion" hidden>
+    <h2>Weitere Kriterien für die Diskussion</h2>
+    <p class="lead">Diese Fragen tauchen in der Praxis schnell auf, auch wenn sie im Spiel nicht abgefragt werden.</p>
+    <div class="criteria">
+      <div><b>Lichtbedarf</b><span>Sonniger oder schattiger Standort?</span></div>
+      <div><b>Wasserbedarf</b><span>Wenig oder häufig gießen?</span></div>
+      <div><b>Ferien</b><span>Wer pflegt die Pflanzen während der Schulferien?</span></div>
+      <div><b>Budget</b><span>Wie viel Geld steht zur Verfügung?</span></div>
+      <div><b>Erntezeitpunkt</b><span>Soll noch vor den nächsten Ferien geerntet werden?</span></div>
+      <div><b>Pädagogisches Ziel</b><span>Natur beobachten, Verantwortung übernehmen, Nachhaltigkeit erleben oder gemeinsam etwas ernten?</span></div>
+    </div>
+    <blockquote>„Und vor genau diesen Entscheidungen standen auch wir …“<cite>Überleitung zur Vorstellung unseres Projekts</cite></blockquote>
+  </section>
+
+  <footer>Die Jahreszeiten beziehen sich auf den Projektbeginn in Deutschland, nicht auf Blüte oder Ernte.</footer>
+</main>
+
+<!-- Ergebnis -->
+<div class="overlay" id="overlay" hidden role="dialog" aria-modal="true" aria-label="Pflanzenvorschlag">
+  <div class="wrap">
+    <div class="searching" id="searching">
+      <div class="sprout" aria-hidden="true"><span class="soil"></span><span class="stem"></span><span class="leaf l1"></span><span class="leaf l2"></span></div>
+      <p>Eure ideale Pflanze wird gesucht …</p>
+    </div>
+    <div id="result" hidden></div>
+  </div>
+</div>
+
+<script>
+const SEASON = { fruehling: 'Frühling', sommer: 'Sommer', herbst: 'Herbst', winter: 'Winter' };
+const ALL = Object.keys(SEASON);
+
+const QUESTIONS = [
+  { id: 'season', title: 'Wann startet euer Projekt?', short: true,
+    opts: [['fruehling', 'Frühling'], ['sommer', 'Sommer'], ['herbst', 'Herbst'], ['winter', 'Winter']] },
+  { id: 'form', title: 'Was möchtet ihr pflanzen?', short: true,
+    opts: [['samen', 'Samen aussäen'], ['zwiebel', 'Blumenzwiebeln setzen'], ['beides', 'Beides kombinieren']] },
+  { id: 'life', title: 'Wie lange sollen die Pflanzen leben?', short: true,
+    opts: [['einjaehrig', 'Einjährig'], ['zweijaehrig', 'Zweijährig'], ['mehrjaehrig', 'Mehrjährig'], ['egal', 'Egal']] },
+  { id: 'type', title: 'Was soll wachsen?', short: true,
+    opts: [['blumen', 'Blumen und Zierpflanzen'], ['gemuese', 'Gemüse'], ['obst', 'Obst'], ['kraeuter', 'Kräuter'], ['mix', 'Eine Mischung']] },
+  { id: 'goals', title: 'Was ist euch besonders wichtig?', short: true, multi: true,
+    opts: [['bienen', 'Bienen- und insektenfreundlich'], ['essbar', 'Essbar und für einen gemeinsamen Salat geeignet'], ['bunt', 'Bunte Blüten'], ['schnell', 'Schnelles Wachstum und sichtbare Erfolge'], ['pflegeleicht', 'Pflegeleicht und robust'], ['duft', 'Duftende Pflanzen']] },
+  { id: 'place', title: 'Wo sollen die Pflanzen wachsen?',
+    opts: [['fensterbank', 'Auf der Fensterbank'], ['licht', 'Im Klassenraum mit Pflanzenlicht'], ['garten', 'Im Schulgarten'], ['kuebel', 'In Kübeln auf dem Schulhof']] },
+  { id: 'time', title: 'Wie viel Zeit habt ihr?',
+    opts: [['kurz', '2–4 Wochen'], ['halbjahr', 'Ein Schulhalbjahr'], ['schuljahr', 'Ein ganzes Schuljahr']] },
+];
+const LABEL = {};
+QUESTIONS.forEach(q => { LABEL[q.id] = Object.fromEntries(q.opts); });
+const MAX_WEEKS = { kurz: 4, halbjahr: 20, schuljahr: 40 };
+const TYPE_SHORT = { blumen: 'Blume', gemuese: 'Gemüse', obst: 'Obst', kraeuter: 'Kraut' };
+const LIFE_SHORT = { einjaehrig: 'einjährig', zweijaehrig: 'zweijährig', mehrjaehrig: 'mehrjährig' };
+const PLACE_SHORT = { fensterbank: 'Fensterbank', licht: 'Pflanzenlicht', garten: 'Schulgarten', kuebel: 'Kübel' };
+const GOAL_MISS = {
+  bienen: 'ist für Insekten nicht besonders interessant',
+  essbar: 'ist nicht für den Salat geeignet',
+  bunt: 'hat keine auffälligen Blüten',
+  schnell: 'wächst eher langsam',
+  pflegeleicht: 'braucht etwas mehr Pflege',
+  duft: 'duftet kaum',
+};
+const WEIGHT = { season: 3, place: 2, time: 2, type: 2, form: 1, life: 1 };
+
+// s: Projektstart · f: Samen/Zwiebel · l: Lebensdauer · t: Art · g: Nutzen · p: Standort · w: Wochen bis zum ersten Ergebnis
+const PLANTS = [
+  { n: 'Gartenkresse', s: ALL, f: 'samen', l: 'einjaehrig', t: ['kraeuter'], g: ['essbar', 'schnell', 'pflegeleicht'], p: ['fensterbank', 'licht'], w: 1,
+    why: 'Keimt nach ein bis zwei Tagen und ist nach etwa einer Woche erntereif. Perfekt für ein kurzes Projekt auf einer hellen Fensterbank.' },
+  { n: 'Erbsensprossen', s: ALL, f: 'samen', l: 'einjaehrig', t: ['gemuese'], g: ['essbar', 'schnell', 'pflegeleicht'], p: ['fensterbank', 'licht'], w: 3,
+    why: 'Erbsen dicht in Erde säen und die jungen Triebe nach zwei bis drei Wochen abschneiden. Funktioniert auch mitten im Winter.' },
+  { n: 'Radieschen', s: ['fruehling', 'sommer'], f: 'samen', l: 'einjaehrig', t: ['gemuese'], g: ['essbar', 'schnell', 'pflegeleicht'], p: ['garten', 'kuebel', 'licht'], w: 5,
+    why: 'Radieschen keimen schnell und können unter guten Bedingungen schon nach etwa 4–6 Wochen geerntet werden.' },
+  { n: 'Pflücksalat', s: ['fruehling', 'sommer'], f: 'samen', l: 'einjaehrig', t: ['gemuese'], g: ['essbar', 'schnell', 'pflegeleicht'], p: ['garten', 'kuebel', 'licht', 'fensterbank'], w: 4,
+    why: 'Je nach Sorte lassen sich schon nach wenigen Wochen die ersten Blätter ernten. Ideal für ein gemeinsames Salatprojekt.' },
+  { n: 'Feldsalat', s: ['sommer', 'herbst'], f: 'samen', l: 'einjaehrig', t: ['gemuese'], g: ['essbar', 'pflegeleicht'], p: ['garten', 'kuebel'], w: 10,
+    why: 'Wird im Spätsommer oder Frühherbst gesät und verträgt Kälte. Interessant für ein Herbstprojekt mit Salat zum Abschluss.' },
+  { n: 'Cocktailtomate', s: ['fruehling'], f: 'samen', l: 'einjaehrig', t: ['gemuese'], g: ['essbar'], p: ['garten', 'kuebel'], w: 16,
+    why: 'Ab März drinnen vorziehen, nach den letzten Frösten ins Freie. Ideal für einen gemeinsamen Sommersalat.',
+    note: 'Braucht viel Sonne und Wärme. Die Haupternte fällt oft in die Sommerferien.' },
+  { n: 'Snackgurke', s: ['fruehling'], f: 'samen', l: 'einjaehrig', t: ['gemuese'], g: ['essbar'], p: ['garten', 'kuebel'], w: 10,
+    why: 'Ab April drinnen vorziehen, ab Mitte Mai frostfrei auspflanzen. Kompakte Sorten passen auch in große Kübel.' },
+  { n: 'Snackpaprika', s: ['winter', 'fruehling'], f: 'samen', l: 'einjaehrig', t: ['gemuese'], g: ['essbar'], p: ['kuebel', 'licht', 'garten'], w: 20,
+    why: 'Ab Februar oder März warm vorziehen. Braucht lange bis zur Ernte und passt daher zu einem längeren Projekt.' },
+  { n: 'Möhre', s: ['fruehling'], f: 'samen', l: 'zweijaehrig', t: ['gemuese'], g: ['essbar', 'pflegeleicht'], p: ['garten', 'kuebel'], w: 12,
+    why: 'Direktsaat ins Beet oder in einen tiefen Kübel. Spannend, weil das Wachstum der Wurzel lange unter der Erde stattfindet.',
+    note: 'Botanisch zweijährig, geerntet wird aber schon im ersten Jahr.' },
+  { n: 'Zuckererbse', s: ['fruehling'], f: 'samen', l: 'einjaehrig', t: ['gemuese'], g: ['essbar', 'schnell'], p: ['garten', 'kuebel'], w: 10,
+    why: 'Gut für die Beobachtung von Keimung, Ranken, Blüten und Schoten. Die jungen Schoten sind roh essbar.',
+    note: 'Braucht eine Rankhilfe.' },
+  { n: 'Buschbohne', s: ['fruehling', 'sommer'], f: 'samen', l: 'einjaehrig', t: ['gemuese'], g: ['essbar', 'schnell'], p: ['garten', 'kuebel'], w: 9,
+    why: 'Ab Mitte Mai ins Freie säen. Große Samen und eine gut beobachtbare Keimung.',
+    warn: 'Rohe Bohnen sind giftig und nur gekocht essbar.' },
+  { n: 'Zucchini', s: ['fruehling'], f: 'samen', l: 'einjaehrig', t: ['gemuese'], g: ['essbar', 'schnell', 'bunt'], p: ['garten'], w: 8,
+    why: 'Große Blätter, auffällige gelbe Blüten und schnell wachsende Früchte.',
+    note: 'Braucht viel Platz.' },
+  { n: 'Kohlrabi', s: ['fruehling', 'sommer'], f: 'samen', l: 'zweijaehrig', t: ['gemuese'], g: ['essbar'], p: ['garten', 'kuebel'], w: 9,
+    why: 'Die Verdickung des Stängels lässt sich über mehrere Wochen gut beobachten und messen.' },
+  { n: 'Steckzwiebel', s: ['fruehling'], f: 'zwiebel', l: 'zweijaehrig', t: ['gemuese'], g: ['essbar', 'pflegeleicht'], p: ['garten', 'kuebel'], w: 14,
+    why: 'Kleine Steckzwiebeln werden im Frühjahr gesetzt und wachsen bis zum Sommer zu Speisezwiebeln heran.' },
+  { n: 'Knoblauch', s: ['herbst'], f: 'zwiebel', l: 'mehrjaehrig', t: ['gemuese', 'kraeuter'], g: ['essbar', 'pflegeleicht'], p: ['garten', 'kuebel'], w: 36,
+    why: 'Einzelne Zehen im Oktober stecken, im Frühsommer ernten. Ein Projekt, das das ganze Schuljahr begleitet.' },
+  { n: 'Schnittlauch', s: ['fruehling'], f: 'samen', l: 'mehrjaehrig', t: ['kraeuter'], g: ['essbar', 'bienen', 'pflegeleicht'], p: ['fensterbank', 'licht', 'garten', 'kuebel'], w: 7,
+    why: 'Für Kräuterquark oder Salat. Blühender Schnittlauch lockt Bienen und Hummeln an.' },
+  { n: 'Schnittknoblauch', s: ['fruehling'], f: 'samen', l: 'mehrjaehrig', t: ['kraeuter'], g: ['essbar', 'bienen', 'duft', 'pflegeleicht'], p: ['fensterbank', 'licht', 'garten', 'kuebel'], w: 9,
+    why: 'Schmeckt mild nach Knoblauch und bildet im Spätsommer weiße, duftende Blüten für Insekten.' },
+  { n: 'Basilikum', s: ['fruehling', 'sommer'], f: 'samen', l: 'einjaehrig', t: ['kraeuter'], g: ['essbar', 'duft'], p: ['fensterbank', 'licht', 'kuebel'], w: 6,
+    why: 'Duftet intensiv und passt zu Tomaten. Wächst warm und hell am besten, also gut für drinnen.' },
+  { n: 'Pfefferminze', s: ['fruehling'], f: 'samen', l: 'mehrjaehrig', t: ['kraeuter'], g: ['duft', 'essbar', 'pflegeleicht', 'bienen'], p: ['kuebel', 'garten', 'fensterbank', 'licht'], w: 10,
+    why: 'Robust, wüchsig und duftend. Die frischen Blätter reichen für Tee oder Minzwasser.',
+    note: 'Breitet sich stark aus, daher am besten im eigenen Topf.' },
+  { n: 'Monatserdbeere', s: ['winter', 'fruehling'], f: 'samen', l: 'mehrjaehrig', t: ['obst'], g: ['essbar', 'pflegeleicht'], p: ['kuebel', 'garten', 'fensterbank', 'licht'], w: 20,
+    why: 'Trägt vom Frühsommer bis in den Herbst kleine, aromatische Früchte und braucht wenig Platz.' },
+  { n: 'Physalis', s: ['winter', 'fruehling'], f: 'samen', l: 'einjaehrig', t: ['obst'], g: ['essbar'], p: ['kuebel', 'garten'], w: 22,
+    why: 'Die Früchte wachsen in kleinen Lampions heran, was Kinder gern beobachten.',
+    note: 'Lange Kulturzeit, die Ernte beginnt im Spätsommer.' },
+  { n: 'Ringelblume', s: ['fruehling', 'sommer'], f: 'samen', l: 'einjaehrig', t: ['blumen'], g: ['bienen', 'bunt', 'pflegeleicht', 'essbar'], p: ['garten', 'kuebel'], w: 8,
+    why: 'Pflegeleicht und gut geeignet, um Blüten und Insekten zu beobachten. Die Blütenblätter sind essbar.' },
+  { n: 'Sonnenblume', s: ['fruehling'], f: 'samen', l: 'einjaehrig', t: ['blumen'], g: ['bienen', 'bunt', 'schnell'], p: ['garten', 'kuebel'], w: 10,
+    why: 'Besonders gut, um das Höhenwachstum regelmäßig zu messen und zu dokumentieren.' },
+  { n: 'Kapuzinerkresse', s: ['fruehling'], f: 'samen', l: 'einjaehrig', t: ['blumen'], g: ['essbar', 'bienen', 'bunt', 'schnell', 'pflegeleicht'], p: ['garten', 'kuebel', 'fensterbank'], w: 7,
+    why: 'Ideal für einen bunten Salat mit essbaren Blüten und Blättern.' },
+  { n: 'Phacelia', s: ['fruehling', 'sommer'], f: 'samen', l: 'einjaehrig', t: ['blumen'], g: ['bienen', 'schnell', 'pflegeleicht', 'bunt'], p: ['garten'], w: 7,
+    why: 'Wird auch „Bienenfreund“ genannt. Die violetten Blüten ziehen sehr viele Insekten an.' },
+  { n: 'Lavendel', s: ['fruehling'], f: 'samen', l: 'mehrjaehrig', t: ['blumen', 'kraeuter'], g: ['bienen', 'duft', 'pflegeleicht'], p: ['garten', 'kuebel'], w: 30,
+    why: 'Duftet stark, lockt Bienen an und kommt mit wenig Wasser aus.',
+    note: 'Aus Samen gezogen blüht Lavendel oft erst im zweiten Jahr.' },
+  { n: 'Vergissmeinnicht', s: ['sommer'], f: 'samen', l: 'zweijaehrig', t: ['blumen'], g: ['bienen', 'bunt', 'pflegeleicht'], p: ['garten', 'kuebel'], w: 34,
+    why: 'Im Sommer gesät, blüht es im folgenden Frühling. Ein gutes Beispiel für eine zweijährige Pflanze.' },
+  { n: 'Krokus', s: ['herbst'], f: 'zwiebel', l: 'mehrjaehrig', t: ['blumen'], g: ['bienen', 'bunt', 'pflegeleicht'], p: ['garten', 'kuebel'], w: 22,
+    why: 'Für die Beobachtung der ersten Blüten nach dem Winter. Eine frühe Nahrungsquelle für Bienen.',
+    note: 'Botanisch eine Knolle, umgangssprachlich eine Blumenzwiebel.' },
+  { n: 'Narzisse', s: ['herbst'], f: 'zwiebel', l: 'mehrjaehrig', t: ['blumen'], g: ['bunt', 'pflegeleicht', 'duft'], p: ['garten', 'kuebel'], w: 24,
+    why: 'Gut für ein längerfristiges Projekt von Herbst bis Frühling.',
+    warn: 'Giftig, nicht für den Verzehr geeignet.' },
+  { n: 'Tulpe', s: ['herbst'], f: 'zwiebel', l: 'mehrjaehrig', t: ['blumen'], g: ['bunt'], p: ['garten', 'kuebel'], w: 26,
+    why: 'Im Herbst gesetzt, blüht sie im April. Viele Farben stehen zur Auswahl.' },
+  { n: 'Hyazinthe', s: ['herbst', 'winter'], f: 'zwiebel', l: 'mehrjaehrig', t: ['blumen'], g: ['duft', 'bunt'], p: ['fensterbank', 'licht'], w: 10,
+    why: 'Im Glas auf der Fensterbank getrieben, sieht man Wurzeln, Trieb und Blüte gleichzeitig.',
+    warn: 'Die Zwiebeln können die Haut reizen. Beim Setzen Handschuhe tragen.' },
+  { n: 'Amaryllis', s: ['herbst', 'winter'], f: 'zwiebel', l: 'mehrjaehrig', t: ['blumen'], g: ['bunt', 'schnell', 'pflegeleicht'], p: ['fensterbank', 'licht'], w: 7,
+    why: 'Der Blütenstiel wächst oft mehrere Zentimeter am Tag. Ideal zum Messen in der dunklen Jahreszeit.',
+    warn: 'Alle Pflanzenteile sind giftig.' },
+];
+
+const state = { season: null, form: null, life: null, type: null, goals: [], place: null, time: null };
+let shortMode = false;
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const activeQuestions = () => QUESTIONS.filter(q => !shortMode || q.short);
+const answered = q => q.multi ? state[q.id].length > 0 : state[q.id] != null;
+const list = arr => arr.length < 2 ? arr.join('') : arr.slice(0, -1).join(', ') + ' oder ' + arr[arr.length - 1];
+
+function renderQuestions() {
+  $('#questions').innerHTML = QUESTIONS.map((q, i) => `
+    <div class="q" id="q-${q.id}" data-q="${q.id}">
+      <span class="num">${i + 1}</span>
+      <h3>${q.title}${q.multi ? '<span class="hint">Mehrfachauswahl</span>' : ''}</h3>
+      <div class="chips" role="group" aria-label="${esc(q.title)}">
+        ${q.opts.map(([v, l]) => `<button class="chip" id="opt-${q.id}-${v}" data-q="${q.id}" data-v="${v}" aria-pressed="false">${l}</button>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+function sync() {
+  const qs = activeQuestions();
+  QUESTIONS.forEach((q, i) => {
+    const el = $('#q-' + q.id);
+    el.hidden = shortMode && !q.short;
+    el.querySelector('.num').textContent = qs.indexOf(q) + 1 || i + 1;
+    el.classList.toggle('done', answered(q));
+    el.querySelectorAll('.chip').forEach(b => {
+      const on = q.multi ? state[q.id].includes(b.dataset.v) : state[q.id] === b.dataset.v;
+      b.setAttribute('aria-pressed', on);
+    });
+  });
+  const done = qs.filter(answered).length;
+  $('#progress-text').textContent = `${done} von ${qs.length}`;
+  $('#progress-fill').style.width = (done / qs.length * 100) + '%';
+  $('#suggest').disabled = done === 0;
+  $('#suggest-note').hidden = done > 0;
+}
+
+$('#questions').addEventListener('click', e => {
+  const b = e.target.closest('.chip');
+  if (!b) return;
+  const q = QUESTIONS.find(x => x.id === b.dataset.q);
+  const v = b.dataset.v;
+  if (q.multi) {
+    const arr = state[q.id];
+    state[q.id] = arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v];
+  } else {
+    state[q.id] = state[q.id] === v ? null : v;
+  }
+  sync();
+});
+
+$('#short-mode').addEventListener('change', e => { shortMode = e.target.checked; sync(); });
+
+function resetState() {
+  Object.keys(state).forEach(k => state[k] = k === 'goals' ? [] : null);
+  sync();
+}
+$('#reset').addEventListener('click', resetState);
+
+/* Abgleich */
+function evaluate(p) {
+  const qs = activeQuestions().map(q => q.id);
+  const use = id => qs.includes(id);
+  let score = 0, max = 0, hits = 0, total = 0;
+  const misses = [];
+  const check = (id, ok, text, fix) => {
+    const w = WEIGHT[id] || 1;
+    max += w; total++;
+    if (ok) { score += w; hits++; } else misses.push({ id, text, fix });
+  };
+  if (use('season') && state.season) {
+    check('season', p.s.includes(state.season),
+      `wird im ${list(p.s.map(s => SEASON[s]))} begonnen, nicht im ${SEASON[state.season]}`,
+      `Projektstart im ${SEASON[p.s[0]]}`);
+  }
+  if (use('form') && state.form && state.form !== 'beides') {
+    check('form', p.f === state.form,
+      p.f === 'samen' ? 'wird aus Samen gezogen, nicht als Zwiebel gesetzt' : 'wird als Zwiebel gesetzt, nicht ausgesät',
+      p.f === 'samen' ? 'Samen aussäen' : 'Blumenzwiebeln setzen');
+  }
+  if (use('life') && state.life && state.life !== 'egal') {
+    check('life', p.l === state.life, `ist ${LIFE_SHORT[p.l]}`, `Lebensdauer: ${LIFE_SHORT[p.l]} oder egal`);
+  }
+  if (use('type') && state.type && state.type !== 'mix') {
+    check('type', p.t.includes(state.type), `gehört zu ${list(p.t.map(t => LABEL.type[t]))}`, `Pflanzenart: ${LABEL.type[p.t[0]]}`);
+  }
+  if (use('goals')) {
+    state.goals.forEach(g => check('goals', p.g.includes(g), GOAL_MISS[g], `auf „${LABEL.goals[g]}“ verzichten`));
+  }
+  if (use('place') && state.place) {
+    check('place', p.p.includes(state.place),
+      `wächst besser im Standort ${list(p.p.map(x => PLACE_SHORT[x]))}`,
+      `Standort: ${LABEL.place[p.p[0]]}`);
+  }
+  if (use('time') && state.time) {
+    const fits = p.w <= MAX_WEEKS[state.time];
+    const needed = Object.keys(MAX_WEEKS).find(k => MAX_WEEKS[k] >= p.w) || 'schuljahr';
+    check('time', fits, `braucht etwa ${p.w} Wochen bis zum ersten Ergebnis, mehr als ${LABEL.time[state.time]}`,
+      `Zeitrahmen: ${LABEL.time[needed]}`);
+  }
+  return { p, score, max, hits, total, misses, ratio: max ? score / max : 0 };
+}
+
+function rank() {
+  const res = PLANTS.map(evaluate);
+  res.sort((a, b) => b.ratio - a.ratio || b.p.g.length - a.p.g.length || a.p.w - b.p.w);
+  // Bei "Mischung" oder "Beides": Alternativen aus anderen Bereichen bevorzugen
+  const diverse = state.type === 'mix' || state.form === 'beides';
+  const best = res[0];
+  let alts = res.slice(1);
+  if (diverse) {
+    const seen = new Set([best.p.t[0] + (state.form === 'beides' ? best.p.f : '')]);
+    const picked = [];
+    for (const r of alts) {
+      const key = r.p.t[0] + (state.form === 'beides' ? r.p.f : '');
+      if (!seen.has(key)) { seen.add(key); picked.push(r); }
+      if (picked.length === 2) break;
+    }
+    alts = picked.length === 2 ? picked : alts;
+  }
+  return { best, alts: alts.slice(0, 2) };
+}
+
+/* Darstellung */
+const CAT_VAR = { blumen: '--c-bloom', gemuese: '--c-veg', obst: '--c-fruit', kraeuter: '--c-herb' };
+const mono = (p, small) => `<span class="mono${small ? ' small' : ''}" style="--cat: var(${CAT_VAR[p.t[0]]})" aria-hidden="true">${p.n[0]}</span>`;
+
+function tags(p) {
+  return [
+    'Start: ' + list(p.s.length === 4 ? ['ganzjährig'] : p.s.map(s => SEASON[s])),
+    p.f === 'samen' ? 'Samen' : 'Zwiebel',
+    LIFE_SHORT[p.l],
+    p.t.map(t => TYPE_SHORT[t]).join(' / '),
+    `ca. ${p.w} ${p.w === 1 ? 'Woche' : 'Wochen'} bis zum Ergebnis`,
+  ].map(t => `<span class="tag">${t}</span>`).join('');
+}
+
+function choiceSummary() {
+  return activeQuestions().filter(answered).map(q =>
+    q.multi ? state[q.id].map(v => `<span>${LABEL[q.id][v]}</span>`).join('') : `<span>${LABEL[q.id][state[q.id]]}</span>`
+  ).join('');
+}
+
+function showResult(r, alts) {
+  const { p } = r;
+  const perfect = r.misses.length === 0;
+  const intro = perfect
+    ? 'Für euer Projekt empfehle ich euch …'
+    : 'Alles auf einmal passt nicht ganz. Am nächsten kommt …';
+  const dots = Array.from({ length: r.total }, (_, i) => `<i class="${i < r.hits ? 'on' : ''}"></i>`).join('');
+
+  $('#result').innerHTML = `
+    <div class="advisor">
+      <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"><path d="M12 21V11"/><path d="M12 13c0-4 3-6 7-6 0 4-3 6-7 6Z" fill="var(--accent)"/><path d="M12 15c0-3-2-5-6-5 0 3 2 5 6 5Z" fill="var(--accent)"/></svg></span>
+      <p><b>Frieda Farn</b>, eure Pflanzenberaterin: ${intro}</p>
+    </div>
+    <div class="result">
+      ${mono(p)}
+      <div class="result-main">
+        <h2>${p.n}</h2>
+        ${r.total ? `<div class="score"><span class="dots">${dots}</span><span>${r.hits} von ${r.total} Wünschen erfüllt</span></div>` : ''}
+        <div class="tags">${tags(p)}</div>
+        <p class="why">${p.why}</p>
+        ${p.warn ? `<div class="callout"><strong>Achtung</strong>${p.warn}</div>` : ''}
+        ${p.note ? `<p class="plain-note">${p.note}</p>` : ''}
+        ${perfect ? '' : `<div class="callout"><strong>Realitätscheck</strong>${p.n} ${r.misses.map(m => m.text).join('; ')}.
+          <ul>${[...new Set(r.misses.map(m => m.fix))].map(f => `<li>Damit es passt: ${f}</li>`).join('')}</ul></div>`}
+      </div>
+    </div>
+
+    <h3 class="eyebrow section-label">Eure Auswahl</h3>
+    <div class="choice-sum">${choiceSummary()}</div>
+
+    ${alts.length ? `<h3 class="eyebrow section-label">Ebenfalls passend</h3>
+    <div class="alts">${alts.map((a, i) => `
+      <button class="alt" data-alt="${i}">${mono(a.p, true)}<div><b>${a.p.n}</b><span>${a.hits} von ${a.total} Wünschen · ca. ${a.p.w} Wo.</span></div></button>`).join('')}
+    </div>` : ''}
+
+    <div class="result-actions">
+      <button class="btn" id="back">Auswahl ändern</button>
+      <button class="btn primary" id="new-round">Neue Runde</button>
+    </div>`;
+
+  $('#result').querySelectorAll('.alt').forEach(b => b.addEventListener('click', () => {
+    const chosen = alts[+b.dataset.alt];
+    const rest = [r, ...alts.filter(a => a !== chosen)];
+    showResult(chosen, rest);
+    $('#overlay').scrollTop = 0;
+  }));
+  $('#back').addEventListener('click', closeOverlay);
+  $('#new-round').addEventListener('click', () => { resetState(); closeOverlay(); });
+}
+
+let searchTimer;
+$('#suggest').addEventListener('click', () => {
+  const { best, alts } = rank();
+  $('#overlay').hidden = false;
+  $('#searching').hidden = false;
+  $('#result').hidden = true;
+  document.body.style.overflow = 'hidden';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    showResult(best, alts);
+    $('#searching').hidden = true;
+    $('#result').hidden = false;
+    $('#back').focus();
+  }, reduce ? 300 : 1900);
+});
+
+function closeOverlay() {
+  clearTimeout(searchTimer);
+  $('#overlay').hidden = true;
+  document.body.style.overflow = '';
+  $('#suggest').focus();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#overlay').hidden) closeOverlay(); });
+
+/* Navigation */
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('nav button').forEach(x => x.setAttribute('aria-selected', x === b));
+  document.querySelectorAll('.view').forEach(v => v.hidden = v.id !== 'view-' + b.dataset.view);
+}));
+
+/* Timer */
+const TIMER_START = 180;
+let left = TIMER_START, tick = null;
+const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+function drawTimer() {
+  $('#timer-display').textContent = fmt(left);
+  $('#timer-display').classList.toggle('end', left === 0);
+  $('#timer-toggle').textContent = tick ? 'Pause' : (left === TIMER_START ? 'Start' : 'Weiter');
+}
+$('#timer-toggle').addEventListener('click', () => {
+  if (tick) { clearInterval(tick); tick = null; }
+  else if (left > 0) {
+    tick = setInterval(() => {
+      left--;
+      if (left <= 0) { left = 0; clearInterval(tick); tick = null; }
+      drawTimer();
+    }, 1000);
+  }
+  drawTimer();
+});
+$('#timer-reset').addEventListener('click', () => { clearInterval(tick); tick = null; left = TIMER_START; drawTimer(); });
+
+renderQuestions();
+sync();
+</script>
+</body>
+</html>
