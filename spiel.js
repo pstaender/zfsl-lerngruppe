@@ -318,7 +318,7 @@ function showResult(r, alts) {
   $('#result').innerHTML = `
     <div class="advisor">
       <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"><path d="M12 21V11"/><path d="M12 13c0-4 3-6 7-6 0 4-3 6-7 6Z" fill="var(--ink)"/><path d="M12 15c0-3-2-5-6-5 0 3 2 5 6 5Z" fill="var(--ink)"/></svg></span>
-      <p><b>Frieda Farn</b>, eure Pflanzenberaterin: ${intro}</p>
+      <p>${intro}</p>
     </div>
     <div class="result">
       ${photo(p)}

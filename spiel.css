@@ -324,6 +324,10 @@ nav button[aria-selected="true"] {
   gap: 28px;
   text-align: center;
 }
+/* display: grid würde sonst das hidden-Attribut überschreiben */
+.searching[hidden] {
+  display: none;
+}
 .searching p {
   font-family: var(--font-display);
   font-size: clamp(1.4rem, 3.5vw, 2rem);
