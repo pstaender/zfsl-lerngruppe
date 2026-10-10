@@ -324,6 +324,7 @@ $('#result').addEventListener('click', e => {
   } else if (e.target.closest('#new-round')) {
     resetState();
     $('#overlay').close();
+    setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 100);
   }
 });
 
@@ -356,7 +357,8 @@ $('#overlay').addEventListener('close', () => {
   lastTrigger?.focus();
 });
 
-/* Testansicht: jede Pflanze direkt öffnen */
+/* Testansicht: jede Pflanze direkt öffnen, nur mit ?katalog=1 sichtbar */
+$('#catalog').hidden = new URLSearchParams(location.search).get('katalog') !== '1';
 $('#catalog-grid').innerHTML = [...PLANTS]
   .sort((a, b) => a.n.localeCompare(b.n, 'de'))
   .map(p => `<button class="alt" data-plant="${esc(p.n)}">${thumb(p)}<b>${p.n}</b></button>`)
