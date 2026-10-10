@@ -425,6 +425,7 @@ nav button[aria-selected="true"] {
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   gap: 24px 36px;
   align-items: start;
+  margin-bottom: calc(2 * var(--space));
 }
 .photo {
   display: grid;
@@ -441,10 +442,7 @@ nav button[aria-selected="true"] {
   font-style: normal;
   font-size: 0.75rem;
   color: var(--muted);
-}
-.photo figcaption a {
-  color: inherit;
-  font-weight: inherit;
+  visibility: hidden;
 }
 .thumb {
   width: 64px;

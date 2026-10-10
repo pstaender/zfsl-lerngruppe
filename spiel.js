@@ -244,52 +244,13 @@ function rank() {
 }
 
 /* Darstellung */
-// Fotos: Wikimedia Commons, Lizenzangaben siehe images/credits.json
-const PHOTO_CREDITS = {
-  amaryllis: {"author": "Daniel Macher", "license": "CC BY-SA 2.0", "url": "https://creativecommons.org/licenses/by-sa/2.0", "source": "https://commons.wikimedia.org/wiki/File:Hippeastrum_Gilmar.jpg"},
-  basilikum: {"author": "H. Zell", "license": "CC BY-SA 3.0", "url": "https://creativecommons.org/licenses/by-sa/3.0", "source": "https://commons.wikimedia.org/wiki/File:Ocimum_basilicum_001.JPG"},
-  buschbohne: {"author": "unbekannt (siehe Quelle)", "license": "CC BY-SA 3.0", "url": "http://creativecommons.org/licenses/by-sa/3.0/", "source": "https://commons.wikimedia.org/wiki/File:Phaseolus_vulgaris.jpg"},
-  cocktailtomate: {"author": "Leon Brooks", "license": "Public domain", "url": "", "source": "https://commons.wikimedia.org/wiki/File:Cherry_tomatoes_plant.jpg"},
-  erbsensprossen: {"author": "Idéalités", "license": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:Pea_shoots.jpg"},
-  feldsalat: {"author": "unbekannt (siehe Quelle)", "license": "CC BY-SA 3.0", "url": "http://creativecommons.org/licenses/by-sa/3.0/", "source": "https://commons.wikimedia.org/wiki/File:Corn_salad,_spring,_close_up.JPG"},
-  gartenkresse: {"author": "Optograph", "license": "CC BY-SA 3.0", "url": "https://creativecommons.org/licenses/by-sa/3.0", "source": "https://commons.wikimedia.org/wiki/File:Garden_Cress.jpg"},
-  hyazinthe: {"author": "Uoaei1", "license": "CC BY-SA 3.0", "url": "https://creativecommons.org/licenses/by-sa/3.0", "source": "https://commons.wikimedia.org/wiki/File:Hyacinthus_orientalis_Bl%C3%BCte_01.JPG"},
-  kapuzinerkresse: {"author": "Wouter Hagens", "license": "Public domain", "url": "", "source": "https://commons.wikimedia.org/wiki/File:Tropaeolum_majus_A.jpg"},
-  knoblauch: {"author": "Ivar Leidus", "license": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:Garlic_bulbs_and_cloves.jpg"},
-  kohlrabi: {"author": "Rasbak", "license": "CC BY-SA 3.0", "url": "http://creativecommons.org/licenses/by-sa/3.0/", "source": "https://commons.wikimedia.org/wiki/File:Koolrabi_(Brassica_oleracea_convar._acephala_alef._var._gongylodes).jpg"},
-  krokus: {"author": "Uoaei1", "license": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:Crocus_vernus_20150308.jpg"},
-  lavendel: {"author": "Robert Brink", "license": "CC0", "url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "source": "https://commons.wikimedia.org/wiki/File:Lavender_field_in_bloom.jpg"},
-  moehre: {"author": "Kander", "license": "Public domain", "url": "", "source": "https://commons.wikimedia.org/wiki/File:Carrots.JPG"},
-  monatserdbeere: {"author": "Ermell", "license": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:Walderdbeere_Frucht-20210617-RM-124006.jpg"},
-  narzisse: {"author": "Pierre Poschadel", "license": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:Avilly-Saint-L%C3%A9onard_(60),_fleurissement_des_jonquilles_dans_la_for%C3%AAt_de_Chantilly_2.JPG"},
-  pfefferminze: {"author": "Rillke", "license": "CC BY-SA 3.0", "url": "https://creativecommons.org/licenses/by-sa/3.0", "source": "https://commons.wikimedia.org/wiki/File:Field_of_Mentha_x_piperita_04.jpg"},
-  pfluecksalat: {"author": "Frank C. Müller, Baden-Baden", "license": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:Salat_Lollo_Bionda_(fcm).jpg"},
-  phacelia: {"author": "Hayden Soloviev", "license": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0", "source": "https://commons.wikimedia.org/wiki/File:Phacelia_tanacetifolia_in_bloom,_Souris,_PEI,_July_2025.jpg"},
-  physalis: {"author": "mw", "license": "CC BY-SA 3.0", "url": "http://creativecommons.org/licenses/by-sa/3.0/", "source": "https://commons.wikimedia.org/wiki/File:Physalis_peruviana-Bluete.jpg"},
-  radieschen: {"author": "Rasbak", "license": "CC BY-SA 3.0", "url": "http://creativecommons.org/licenses/by-sa/3.0/", "source": "https://commons.wikimedia.org/wiki/File:Radijs_planten_(Raphanus_sativus_subsp._sativus).jpg"},
-  ringelblume: {"author": "Ermell", "license": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:Ringelblume_(Calendula_officinalis)_Bl%C3%BCte_focus_stack-20220619-RM-165610.jpg"},
-  schnittknoblauch: {"author": "Kurt Stüber", "license": "CC BY-SA 3.0", "url": "http://creativecommons.org/licenses/by-sa/3.0/", "source": "https://commons.wikimedia.org/wiki/File:Allium_tuberosum1.jpg"},
-  schnittlauch: {"author": "User:Tigerente", "license": "CC BY 2.5", "url": "https://creativecommons.org/licenses/by/2.5", "source": "https://commons.wikimedia.org/wiki/File:Allium_schoenoprasum_var_alpinum.jpg"},
-  snackgurke: {"author": "Bff", "license": "CC BY-SA 3.0", "url": "https://creativecommons.org/licenses/by-sa/3.0", "source": "https://commons.wikimedia.org/wiki/File:Cucumis_sativus20090812_496.jpg"},
-  snackpaprika: {"author": "H. Zell", "license": "CC BY-SA 3.0", "url": "https://creativecommons.org/licenses/by-sa/3.0", "source": "https://commons.wikimedia.org/wiki/File:Capsicum_annuum_003.JPG"},
-  sonnenblume: {"author": "Michael Hoelzl", "license": "Public domain", "url": "", "source": "https://commons.wikimedia.org/wiki/File:2010_sonnenblume_(Helianthus_annuus).JPG"},
-  steckzwiebel: {"author": "Acabashi", "license": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:Common_onion_harvested_at_Goodnestone_Park_Kent_England.jpg"},
-  tulpe: {"author": "John O'Neill", "license": "CC BY-SA 3.0", "url": "http://creativecommons.org/licenses/by-sa/3.0/", "source": "https://commons.wikimedia.org/wiki/File:Tulipa_suaveolens_floriade_to_Canberra.jpg"},
-  vergissmeinnicht: {"author": "unbekannt (siehe Quelle)", "license": "CC BY-SA 3.0", "url": "http://creativecommons.org/licenses/by-sa/3.0/", "source": "https://commons.wikimedia.org/wiki/File:Myosotis.sylvatica(01).jpg"},
-  zucchini: {"author": "Silar", "license": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:0.2014_Cucurbita_pepo_subsp._pepo_convar._giromontiina_-_Sanok.JPG"},
-  zuckererbse: {"author": "Rasbak", "license": "CC BY-SA 3.0", "url": "http://creativecommons.org/licenses/by-sa/3.0/", "source": "https://commons.wikimedia.org/wiki/File:Peultjes_peultjes_Pisum_sativum_mange-tout.jpg"},
-};
 const slug = name => name.toLowerCase().replaceAll('ä', 'ae').replaceAll('ö', 'oe').replaceAll('ü', 'ue').replaceAll('ß', 'ss');
 const imgSrc = p => `images/${slug(p.n)}.jpg`;
 const thumb = p => `<img class="thumb" src="${imgSrc(p)}" alt="" loading="lazy">`;
-function photo(p) {
-  const c = PHOTO_CREDITS[slug(p.n)];
-  const license = c.url ? `<a href="${c.url}" target="_blank" rel="noopener">${c.license}</a>` : c.license;
-  return `<figure class="photo">
+const photo = p => `<figure class="photo">
     <img src="${imgSrc(p)}" alt="${esc(p.n)}">
-    <figcaption>Foto: <a href="${c.source}" target="_blank" rel="noopener">${esc(c.author)}</a>, ${license}, Wikimedia Commons</figcaption>
+    <figcaption>Die Illustration wurde mit KI erstellt.</figcaption>
   </figure>`;
-}
 
 function tags(p) {
   return [
@@ -334,7 +295,7 @@ function showResult(r, alts) {
       </div>
     </div>
 
-    <h3 class="eyebrow section-label">Eure Auswahl</h3>
+    <!-- <h3 class="eyebrow section-label">Eure Auswahl</h3> -->
     <div class="choice-sum">${choiceSummary()}</div>
 
     ${alts.length ? `<h3 class="eyebrow section-label">Ebenfalls passend</h3>
@@ -344,7 +305,7 @@ function showResult(r, alts) {
 
     <div class="result-actions">
       <button class="btn" id="back">Auswahl ändern</button>
-      <button class="btn primary" id="new-round">Neue Runde</button>
+      <button class="btn primary" id="new-round">Neustart</button>
     </div>`;
 
   current = { r, alts };
