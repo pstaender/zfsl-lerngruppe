@@ -6,10 +6,11 @@ Interaktive Präsentation zu einem Pflanzprojekt, das mit einer 5. Klasse durchg
 
 Bestandteile:
 
-- `spiel.html` / `spiel.js` / `spiel.css`: Einstiegsspiel „Was wächst in eurem Klassenzimmer?“. Die Teilnehmenden wählen Bedingungen (Jahreszeit, Saatgut/Zwiebeln, Lebensdauer, Pflanzenart, Nutzen, Standort, Zeitraum) und bekommen passende Pflanzen vorgeschlagen. Dazu kommen die Ansicht „Ablauf“ mit Timer für die Gruppenphase und ein Pflanzenkatalog.
-- `praesentation.html`: Präsentation zur Idee und Durchführung des Projekts (noch im Aufbau).
+- `spiel.html` / `data.js` / `spiel.js` / `spiel.css`: Einstiegsspiel „Was wächst in eurem Klassenzimmer?“. Die Teilnehmenden wählen Bedingungen (Jahreszeit, Saatgut/Zwiebeln, Lebensdauer, Pflanzenart, Nutzen, Standort, Zeitraum) und bekommen passende Pflanzen vorgeschlagen. `data.js` enthält Fragen und Pflanzendaten, `spiel.js` die Logik. Pflanzenkatalog zum Testen über `spiel.html?katalog=1`. `spiel.css` dient zugleich als gemeinsames Grundlayout aller Seiten.
+- `praesentation.html`: Präsentation zur Idee und Durchführung des Projekts (noch im Aufbau). Hier wird auch über das durchgeführte Projekt berichtet, mit Fotos, Mindmaps und Fotos der Logbücher.
 - `spiel.md`: inhaltliche Vorlage für das Spiel (Fragen, Kriterien, Seminarablauf).
 - `material.md`: Aufgabenverteilung im Team.
+- Navigation: gemeinsame Leiste „Spiel · Präsentation“ auf allen Seiten, die aktuelle Seite mit `aria-current="page"`.
 - `images/`: Pflanzenillustrationen (KI-generiert), Dateiname = Slug des Pflanzennamens (`ä→ae`, `ö→oe`, `ü→ue`, `ß→ss`, Kleinschreibung), z. B. `moehre.jpg`.
 - `vendor/minimaxcss/`: eingebundene Kopie von minimaxCSS. Diese Dateien nicht verändern.
 
@@ -23,6 +24,10 @@ Alle HTML-Dateien müssen **offline und per Doppelklick** funktionieren, also ü
 - Kein `fetch()` und kein `XMLHttpRequest` auf lokale Dateien (unter `file://` blockiert). Daten wie `PLANTS` liegen als JS im Code, nicht als `.json`-Datei.
 - **Keine ES-Module über `src`/`import`.** `<script type="module" src="…">` und `import … from './x.js'` werden unter `file://` vom Browser blockiert (CORS).
 - Änderungen immer auch direkt über `file://` prüfen, nicht nur über einen lokalen Server.
+
+## Datenschutz
+
+Fotos, Mindmaps und Logbücher stammen von Schülerinnen und Schülern. Nur Material verwenden, für das Einwilligungen vorliegen. Gesichter, Namen und andere personenbezogene Angaben vor dem Einbinden unkenntlich machen. Bilder auf etwa 1600–2000 px (lange Seite) verkleinern.
 
 ## JavaScript
 

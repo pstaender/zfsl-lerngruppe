@@ -8,7 +8,6 @@
   let shortMode = false;
 
   const $ = s => document.querySelector(s);
-  const $$ = s => [...document.querySelectorAll(s)];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const activeQuestions = () => QUESTIONS.filter(q => !shortMode || q.short);
   const answered = q => q.multi ? state[q.id].length > 0 : state[q.id] != null;
@@ -66,6 +65,23 @@
     sync();
   }
   $('#reset').addEventListener('click', resetState);
+
+  // Zufallsauswahl: je Frage eine Antwort, bei Mehrfachauswahl ein bis zwei; nur Fragen der aktiven Version
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  function randomState() {
+    Object.assign(state, structuredClone(INITIAL));
+    for (const q of activeQuestions()) {
+      const values = q.opts.map(([v]) => v);
+      if (q.multi) {
+        const count = 1 + Math.floor(Math.random() * 2);
+        state[q.id] = values.map(v => [Math.random(), v]).sort(([a], [b]) => a - b).slice(0, count).map(([, v]) => v);
+      } else {
+        state[q.id] = pick(values);
+      }
+    }
+    sync();
+  }
+  $('#random').addEventListener('click', randomState);
 
   /* Abgleich */
   function evaluate(p) {
@@ -212,12 +228,18 @@
     } else if (e.target.closest('#new-round')) {
       resetState();
       $('#overlay').close();
-      setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 100);
     }
   });
 
   let run = 0;
   let lastTrigger = null;
+  const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Ergebnis immer von oben zeigen; der Fokus auf „Auswahl ändern“ darf die Ansicht nicht nach unten ziehen
+  function showTop() {
+    $('#back').focus({ preventScroll: true });
+    $('#overlay').scrollTop = 0;
+  }
   function openOverlay({ searching }) {
     lastTrigger = document.activeElement;
     $('#searching').hidden = !searching;
@@ -230,19 +252,21 @@
     const id = ++run;
     const { best, alts } = rank();
     openOverlay({ searching: true });
-    await wait(matchMedia('(prefers-reduced-motion: reduce)').matches ? 300 : 1900);
+    await wait(reducedMotion() ? 300 : 1900);
     if (id !== run || !$('#overlay').open) return;
     showResult(best, alts);
     $('#searching').hidden = true;
     $('#result').hidden = false;
-    $('#back').focus();
+    showTop();
   });
 
   // Schließen per Escape erledigt <dialog> selbst
   $('#overlay').addEventListener('close', () => {
     run++;
     document.body.style.overflow = '';
-    lastTrigger?.focus();
+    lastTrigger?.focus({ preventScroll: true });
+    // Nach dem Ergebnis wieder bei der ersten Frage beginnen
+    window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
   });
 
   /* Testansicht: jede Pflanze direkt öffnen, nur mit ?katalog=1 sichtbar */
@@ -257,43 +281,8 @@
     run++;
     showResult(evaluate(PLANTS.find(p => p.n === b.dataset.plant)), []);
     openOverlay({ searching: false });
-    $('#back').focus();
+    showTop();
   });
-
-  /* Navigation */
-  $('nav').addEventListener('click', e => {
-    const b = e.target.closest('button');
-    if (!b) return;
-    for (const x of $$('nav button')) x.setAttribute('aria-selected', x === b);
-    for (const v of $$('.view')) v.hidden = v.id !== `view-${b.dataset.view}`;
-  });
-
-  /* Timer */
-  const TIMER_START = 180;
-  const timer = { left: TIMER_START, endsAt: null, tick: null };
-  const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-  function drawTimer() {
-    $('#timer-display').textContent = fmt(timer.left);
-    $('#timer-display').classList.toggle('end', timer.left === 0);
-    $('#timer-toggle').textContent = timer.tick ? 'Pause' : timer.left === TIMER_START ? 'Start' : 'Weiter';
-  }
-  function stopTimer() {
-    clearInterval(timer.tick);
-    timer.tick = null;
-  }
-  $('#timer-toggle').addEventListener('click', () => {
-    if (timer.tick) stopTimer();
-    else if (timer.left > 0) {
-      timer.endsAt = Date.now() + timer.left * 1000;
-      timer.tick = setInterval(() => {
-        timer.left = Math.max(0, Math.ceil((timer.endsAt - Date.now()) / 1000));
-        if (timer.left === 0) stopTimer();
-        drawTimer();
-      }, 250);
-    }
-    drawTimer();
-  });
-  $('#timer-reset').addEventListener('click', () => { stopTimer(); timer.left = TIMER_START; drawTimer(); });
 
   renderQuestions();
   sync();

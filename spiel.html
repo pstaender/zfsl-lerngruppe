@@ -19,14 +19,13 @@
     <p class="task">Stellt euch vor, ihr möchtet mit eurer Klasse ein eigenes Pflanzprojekt starten. Ihr dürft entscheiden, was angebaut wird! Wählt die Bedingungen und Eigenschaften aus, die euch wichtig sind, und überlegt, welche Pflanzen dazu passen könnten.</p>
   </header>
 
-  <nav role="tablist" aria-label="Bereiche">
-    <button role="tab" id="tab-spiel" aria-selected="true" data-view="spiel">Spiel</button>
-    <button role="tab" id="tab-ablauf" aria-selected="false" data-view="ablauf">Ablauf</button>
+  <nav aria-label="Bereiche">
+    <a href="spiel.html" aria-current="page">Spiel</a>
     <a href="praesentation.html">Präsentation</a>
   </nav>
 
   <!-- Spiel -->
-  <section class="view" id="view-spiel">
+  <section id="view-spiel">
     <div class="bar">
       <div class="progress"><div class="track"><i id="progress-fill"></i></div><span id="progress-text">0 von 7</span></div>
       <label class="switch" for="short-mode"><input type="checkbox" id="short-mode"> Kurzversion mit 5 Fragen</label>
@@ -34,35 +33,10 @@
     <div class="questions" id="questions"></div>
     <div class="actions">
       <button class="btn" id="reset">Zurücksetzen</button>
+      <button class="btn" id="random">Zufallsauswahl</button>
       <button class="btn primary" id="suggest" disabled>Pflanzen vorschlagen</button>
     </div>
     <p class="note" id="suggest-note">Wählt mindestens eine Antwort aus.</p>
-  </section>
-
-  <!-- Ablauf -->
-  <section class="view" id="view-ablauf" hidden>
-    <h2>Ablauf im Seminar</h2>
-    <p class="lead">Etwa 5–7 Minuten. Für einen kompakten Einstieg reicht die Kurzversion mit fünf Entscheidungen: Jahreszeit, Samen oder Zwiebeln, Lebensdauer, Pflanzenart und gewünschter Nutzen.</p>
-    <ol class="steps">
-      <li><span class="min">1 Min.</span><p><b>Projektauftrag vorstellen</b><span>Die Aufgabenstellung vorlesen und das Spiel kurz zeigen.</span></p></li>
-      <li><span class="min">2–3 Min.</span><p><b>Kriterien in Kleingruppen wählen</b><span>Jede Gruppe einigt sich auf eine Auswahl und notiert erste Pflanzenideen.</span></p></li>
-      <li><span class="min">2 Min.</span><p><b>Auswahl vorstellen</b><span>Jede Gruppe nennt ihre Kriterien, lässt sich eine Pflanze vorschlagen und vergleicht sie mit den eigenen Ideen.</span></p></li>
-      <li><span class="min">1 Min.</span><p><b>Überleitung zum eigenen Projekt</b><span>„Und vor genau diesen Entscheidungen standen auch wir …“</span></p></li>
-    </ol>
-
-    <div class="timer">
-      <span class="t" id="timer-display">3:00</span>
-      <span class="lbl">Timer für die Gruppenphase</span>
-      <span class="ctrl">
-        <button class="btn" id="timer-toggle">Start</button>
-        <button class="btn" id="timer-reset">Zurücksetzen</button>
-      </span>
-    </div>
-
-    <div class="insight">
-      <b>Didaktische Feinheit</b>
-      <p>Die Teilnehmenden dürfen zuerst ihre Wünsche äußern, auch wenn diese nicht zur gewählten Jahreszeit passen. Daraus entsteht die eigentliche Frage: Was ist unter den gegebenen Bedingungen überhaupt realisierbar? Das Spiel zeigt dafür bei jeder Auswahl, welche Bedingung sich ändern müsste.</p>
-    </div>
   </section>
 
   <details class="catalog" id="catalog" hidden>
