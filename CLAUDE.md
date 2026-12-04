@@ -7,10 +7,11 @@ Interaktive Präsentation zu einem Pflanzprojekt, das mit einer 5. Klasse durchg
 Bestandteile:
 
 - `spiel.html` / `data.js` / `spiel.js` / `spiel.css`: Einstiegsspiel „Was wächst in eurem Klassenzimmer?“. Die Teilnehmenden wählen Bedingungen (Jahreszeit, Saatgut/Zwiebeln, Lebensdauer, Pflanzenart, Nutzen, Standort, Zeitraum) und bekommen passende Pflanzen vorgeschlagen. `data.js` enthält Fragen und Pflanzendaten, `spiel.js` die Logik. Pflanzenkatalog zum Testen über `spiel.html?katalog=1`. `spiel.css` dient zugleich als gemeinsames Grundlayout aller Seiten.
+- `mindmaps.html` / `miroboards.js` / `mindmaps.js` / `mindmaps.css`: Mindmaps der Gruppen als eingebettete Miro-Boards. Erst eine Übersicht aller Boards (nicht bedienbare Vorschau), ein Tipp öffnet das Board bildschirmfüllend. Die Board-Links stehen in `miroboards.js` (`miroboards.json` ist nur die Vorlage, JSON lässt sich unter `file://` nicht laden).
 - `praesentation.html`: Präsentation zur Idee und Durchführung des Projekts (noch im Aufbau). Hier wird auch über das durchgeführte Projekt berichtet, mit Fotos, Mindmaps und Fotos der Logbücher.
 - `spiel.md`: inhaltliche Vorlage für das Spiel (Fragen, Kriterien, Seminarablauf).
 - `material.md`: Aufgabenverteilung im Team.
-- Navigation: gemeinsame Leiste „Spiel · Präsentation“ auf allen Seiten, die aktuelle Seite mit `aria-current="page"`.
+- Navigation: gemeinsame Leiste „Spiel · Mindmaps · Präsentation“ auf allen Seiten, die aktuelle Seite mit `aria-current="page"`.
 - `images/`: Pflanzenillustrationen (KI-generiert), Dateiname = Slug des Pflanzennamens (`ä→ae`, `ö→oe`, `ü→ue`, `ß→ss`, Kleinschreibung), z. B. `moehre.jpg`.
 - `vendor/minimaxcss/`: eingebundene Kopie von minimaxCSS. Diese Dateien nicht verändern.
 
@@ -24,6 +25,19 @@ Alle HTML-Dateien müssen **offline und per Doppelklick** funktionieren, also ü
 - Kein `fetch()` und kein `XMLHttpRequest` auf lokale Dateien (unter `file://` blockiert). Daten wie `PLANTS` liegen als JS im Code, nicht als `.json`-Datei.
 - **Keine ES-Module über `src`/`import`.** `<script type="module" src="…">` und `import … from './x.js'` werden unter `file://` vom Browser blockiert (CORS).
 - Änderungen immer auch direkt über `file://` prüfen, nicht nur über einen lokalen Server.
+- Einzige Ausnahme: Die Miro-Boards auf `mindmaps.html` brauchen Internet. Ohne Verbindung zeigt die Seite einen Hinweis, alle anderen Seiten müssen unabhängig davon funktionieren.
+
+## Touchscreen und Vollbild (verbindlich)
+
+Präsentiert wird auf einem Touch-Fernseher im Browser-Vollbildmodus. Alles muss **ohne Maus, ohne Tastatur und ohne Browserleiste** bedienbar sein.
+
+- Keine Funktion nur über Hover, Rechtsklick, Doppelklick oder Tastenkürzel. Hover-Effekte sind nur Zusatz; Zustände über `:active`, `aria-pressed` usw. sichtbar machen.
+- Große Touch-Ziele: mindestens 48 × 48 px, besser 56 px, mit genug Abstand dazwischen.
+- Jede Ebene (Dialog, Großansicht) hat einen sichtbaren „Schließen“-Button. Escape ist nur Zusatz.
+- Im Vollbild fehlen Zurück-Button und Adressleiste: Jede Seite braucht die gemeinsame Navigation, kein Inhalt darf nur über die Browserbedienung erreichbar sein.
+- `touch-action: manipulation` für Buttons (kein Verzögern durch Doppeltipp-Zoom). Eingebettete Inhalte (iframes) in Übersichten nicht bedienbar machen, damit Wischen die Seite scrollt.
+- Neue Tabs und Fenster (`target="_blank"`) vermeiden, sie sind im Vollbild schwer wieder zu schließen.
+- Layout auf 16:9 im Querformat (1920 × 1080 und 3840 × 2160) prüfen, Text aus mehreren Metern lesbar.
 
 ## Datenschutz
 

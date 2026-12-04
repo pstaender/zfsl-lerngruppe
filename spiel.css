@@ -116,6 +116,10 @@ nav {
 }
 nav button,
 nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  touch-action: manipulation;
   border: 0;
   background: none;
   outline: none;
@@ -244,6 +248,8 @@ nav a[aria-current="page"] {
   min-width: 0;
 }
 .chip {
+  min-height: 48px;
+  touch-action: manipulation;
   border: 1px solid var(--line);
   background: var(--surface);
   line-height: 1.4;
@@ -274,6 +280,8 @@ nav a[aria-current="page"] {
   border-top: 1px solid var(--line);
 }
 .btn {
+  min-height: 48px;
+  touch-action: manipulation;
   border: 1px solid var(--line);
   background: var(--surface);
   padding: 10px 20px;

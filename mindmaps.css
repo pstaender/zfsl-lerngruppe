@@ -1,0 +1,126 @@
+/* Mindmaps: baut auf minimaxCSS und spiel.css auf. Übersicht als Raster, Einzelansicht bildschirmfüllend. */
+
+/* Breitere Seite, damit die Boards auf dem Fernseher groß genug sind */
+.wrap.wide {
+  max-width: 1600px;
+}
+
+.offline-note {
+  margin-bottom: 24px;
+  padding: 14px 18px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+}
+
+/* Übersicht */
+.boards {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr));
+  gap: 24px;
+}
+.board-tile {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--soft);
+
+  & iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    /* Vorschau nicht bedienbar, damit Wischen die Seite scrollt statt das Board */
+    pointer-events: none;
+  }
+}
+.board-open {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 16px 20px;
+  border: 0;
+  background: linear-gradient(to top, color-mix(in srgb, var(--bg) 92%, transparent) 0 72px, transparent 140px);
+  cursor: pointer;
+  text-align: start;
+  touch-action: manipulation;
+
+  &:active {
+    background-color: color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+}
+.board-name {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+.board-hint {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Einzelansicht */
+.board-view {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+
+  &[open] {
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+  &::backdrop {
+    background: var(--bg);
+  }
+  & iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+}
+.board-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 12px max(20px, env(safe-area-inset-left)) 12px max(20px, env(safe-area-inset-right));
+  border-bottom: 1px solid var(--line);
+
+  & h2 {
+    font-size: 1.6rem;
+  }
+}
+.board-ctrl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  & .btn {
+    min-height: 56px;
+    min-width: 56px;
+    padding-inline: 24px;
+    font-size: 1.1rem;
+    touch-action: manipulation;
+  }
+  & [hidden] {
+    display: none;
+  }
+}

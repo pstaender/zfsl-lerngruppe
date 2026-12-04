@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mindmaps · Was wächst in eurem Klassenzimmer?</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="vendor/minimaxcss/minimax-starter.css">
+<link rel="stylesheet" href="spiel.css">
+<link rel="stylesheet" href="mindmaps.css">
+<script src="miroboards.js" defer></script>
+<script src="mindmaps.js" defer></script>
+</head>
+<body>
+
+<main class="wrap wide">
+  <header>
+    <span class="eyebrow">Lerngruppe · ZfsL Köln</span>
+    <h1>Mindmaps der Gruppen</h1>
+    <p class="task">Die Ergebnisse der Gruppenarbeit als Miro-Boards. Tippt auf ein Board, um es groß anzuzeigen.</p>
+  </header>
+
+  <nav aria-label="Bereiche">
+    <a href="spiel.html">Spiel</a>
+    <a href="mindmaps.html" aria-current="page">Mindmaps</a>
+    <a href="praesentation.html">Präsentation</a>
+  </nav>
+
+  <p class="offline-note" id="offline-note" hidden>Keine Internetverbindung: Die Miro-Boards können nur online angezeigt werden.</p>
+
+  <ul class="boards" id="boards"></ul>
+  <noscript><p>Zum Anzeigen der Boards wird JavaScript benötigt.</p></noscript>
+</main>
+
+<!-- Einzelansicht eines Boards -->
+<dialog class="board-view" id="board-view" aria-labelledby="board-title">
+  <div class="board-bar">
+    <h2 id="board-title"></h2>
+    <div class="board-ctrl">
+      <button class="btn" id="board-prev">← Vorherige</button>
+      <button class="btn" id="board-next">Nächste →</button>
+      <button class="btn primary" id="board-close">Schließen</button>
+    </div>
+  </div>
+  <iframe id="board-frame" title="" allow="fullscreen; clipboard-read; clipboard-write" allowfullscreen></iframe>
+</dialog>
+
+</body>
+</html>
