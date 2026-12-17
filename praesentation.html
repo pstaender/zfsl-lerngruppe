@@ -7,22 +7,30 @@
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="vendor/minimaxcss/minimax-starter.css">
 <link rel="stylesheet" href="spiel.css">
+<link rel="stylesheet" href="praesentation.css">
+<script src="folien.js" defer></script>
+<script src="praesentation.js" defer></script>
 </head>
-<body>
+<body class="show" data-label="Folie">
 
-<main class="wrap">
-  <header>
-    <span class="eyebrow">Lerngruppe · ZfsL Köln</span>
-    <h1>Präsentation</h1>
-    <p class="task">Hier folgt die Präsentation zu unserem Pflanzprojekt.</p>
-  </header>
+<nav class="site-nav" aria-label="Bereiche">
+  <a href="spiel.html">Spiel</a>
+  <a href="mindmaps.html">Mindmaps</a>
+  <a href="praesentation.html" aria-current="page">Präsentation</a>
+  <a href="fotos.html">Fotos</a>
+</nav>
 
-  <nav aria-label="Bereiche">
-    <a href="spiel.html">Spiel</a>
-    <a href="mindmaps.html">Mindmaps</a>
-    <a href="praesentation.html" aria-current="page">Präsentation</a>
-  </nav>
+<main class="stage" aria-roledescription="Präsentation" aria-label="Präsentation zum Pflanzprojekt">
+  <h1 class="visually-hidden">Präsentation</h1>
+  <div class="slides" id="slides" aria-live="polite"></div>
+  <noscript><p>Zum Anzeigen der Folien wird JavaScript benötigt.</p></noscript>
+
+  <div class="progress" id="progress" role="progressbar" aria-label="Folie" aria-valuemin="1"></div>
+
+  <button class="arrow prev" id="prev" aria-label="Vorherige Folie"><span aria-hidden="true">‹</span></button>
+  <button class="arrow next" id="next" aria-label="Nächste Folie"><span aria-hidden="true">›</span></button>
 </main>
+
 
 </body>
 </html>

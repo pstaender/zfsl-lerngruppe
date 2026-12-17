@@ -8,10 +8,18 @@
 <link rel="stylesheet" href="vendor/minimaxcss/minimax-starter.css">
 <link rel="stylesheet" href="spiel.css">
 <link rel="stylesheet" href="mindmaps.css">
+<script src="nav.js" defer></script>
 <script src="miroboards.js" defer></script>
 <script src="mindmaps.js" defer></script>
 </head>
 <body>
+
+<nav class="site-nav" aria-label="Bereiche">
+  <a href="spiel.html">Spiel</a>
+  <a href="mindmaps.html" aria-current="page">Mindmaps</a>
+  <a href="praesentation.html">Präsentation</a>
+  <a href="fotos.html">Fotos</a>
+</nav>
 
 <main class="wrap wide">
   <header>
@@ -19,12 +27,6 @@
     <h1>Mindmaps der Gruppen</h1>
     <p class="task">Die Ergebnisse der Gruppenarbeit als Miro-Boards. Tippt auf ein Board, um es groß anzuzeigen.</p>
   </header>
-
-  <nav aria-label="Bereiche">
-    <a href="spiel.html">Spiel</a>
-    <a href="mindmaps.html" aria-current="page">Mindmaps</a>
-    <a href="praesentation.html">Präsentation</a>
-  </nav>
 
   <p class="offline-note" id="offline-note" hidden>Keine Internetverbindung: Die Miro-Boards können nur online angezeigt werden.</p>
 
@@ -41,6 +43,7 @@
       <button class="btn" id="board-next">Nächste →</button>
       <button class="btn primary" id="board-close">Schließen</button>
     </div>
+    <div class="board-nav" data-nav-slot></div>
   </div>
   <iframe id="board-frame" title="" allow="fullscreen; clipboard-read; clipboard-write" allowfullscreen></iframe>
 </dialog>

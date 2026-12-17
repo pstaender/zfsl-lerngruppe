@@ -8,14 +8,15 @@ Bestandteile:
 
 - `spiel.html` / `data.js` / `spiel.js` / `spiel.css`: Einstiegsspiel „Was wächst in eurem Klassenzimmer?“. Die Teilnehmenden wählen Bedingungen (Jahreszeit, Saatgut/Zwiebeln, Lebensdauer, Pflanzenart, Nutzen, Standort, Zeitraum) und bekommen passende Pflanzen vorgeschlagen. `data.js` enthält Fragen und Pflanzendaten, `spiel.js` die Logik. Pflanzenkatalog zum Testen über `spiel.html?katalog=1`. `spiel.css` dient zugleich als gemeinsames Grundlayout aller Seiten.
 - `mindmaps.html` / `miroboards.js` / `mindmaps.js` / `mindmaps.css`: Mindmaps der Gruppen als eingebettete Miro-Boards. Erst eine Übersicht aller Boards (nicht bedienbare Vorschau), ein Tipp öffnet das Board bildschirmfüllend. Die Board-Links stehen in `miroboards.js` (`miroboards.json` ist nur die Vorlage, JSON lässt sich unter `file://` nicht laden).
-- `praesentation.html`: Präsentation zur Idee und Durchführung des Projekts (noch im Aufbau). Hier wird auch über das durchgeführte Projekt berichtet, mit Fotos, Mindmaps und Fotos der Logbücher.
+- `praesentation.html` / `praesentation.js` / `praesentation.css`: Präsentation zur Idee und Durchführung des Projekts. Zeigt `präsentation.pdf` als bildschirmfüllende Folien mit automatischem Wechsel alle 5 s, Fortschrittsleiste und Pfeilen. Die PDF wird nicht direkt eingebettet, sondern per `node folien.mjs` (oder `bun folien.mjs`, vorher einmalig `npm install`/`bun install`) in Bilder (`folien/`, 3840 px breit) und die Liste `folien.js` umgewandelt. Das Skript rendert mit `pdfjs-dist` und `@napi-rs/canvas`, ohne PowerPoint oder andere externe Programme. Nach jeder Änderung an der PDF erneut ausführen. Die PDF selbst wie bisher aus dem Präsentationsprogramm exportieren.
+- `fotos.html` / `fotos.js`: Fotos aus dem Projekt als Diashow, nutzt `praesentation.js` und `praesentation.css` mit (Bezeichnung über `<body data-label="Foto">`). Die Originale liegen in `photo-slideshow/`; `sh fotos.sh` verkleinert sie auf 2000 px, entfernt Metadaten und schreibt `fotos/` sowie `fotos.js` (benötigt ImageMagick). Nach jeder Änderung an den Fotos erneut ausführen.
 - `spiel.md`: inhaltliche Vorlage für das Spiel (Fragen, Kriterien, Seminarablauf).
 - `material.md`: Aufgabenverteilung im Team.
-- Navigation: gemeinsame Leiste „Spiel · Mindmaps · Präsentation“ auf allen Seiten, die aktuelle Seite mit `aria-current="page"`.
+- Navigation: gemeinsame Leiste `.site-nav` „Spiel · Mindmaps · Präsentation · Fotos“ auf allen Seiten, fest oben rechts, die aktuelle Seite mit `aria-current="page"`. `nav.js` hängt sie in den jeweils geöffneten modalen `<dialog>` ein (sonst läge der Dialog darüber und die Navigation wäre inert); ein Element mit `data-nav-slot` im Dialog legt die Stelle fest.
 - `images/`: Pflanzenillustrationen (KI-generiert), Dateiname = Slug des Pflanzennamens (`ä→ae`, `ö→oe`, `ü→ue`, `ß→ss`, Kleinschreibung), z. B. `moehre.jpg`.
 - `vendor/minimaxcss/`: eingebundene Kopie von minimaxCSS. Diese Dateien nicht verändern.
 
-Kein Build-Schritt, keine Abhängigkeiten außer minimaxCSS.
+Kein Build-Schritt, keine Abhängigkeiten außer minimaxCSS. Die Node-Pakete in `package.json` dienen nur dem Hilfsskript `folien.mjs` und werden von den Seiten nicht geladen.
 
 ## Offline-Betrieb (verbindlich)
 

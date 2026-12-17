@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fotos · Was wächst in eurem Klassenzimmer?</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="vendor/minimaxcss/minimax-starter.css">
+<link rel="stylesheet" href="spiel.css">
+<link rel="stylesheet" href="praesentation.css">
+<script src="fotos.js" defer></script>
+<script src="praesentation.js" defer></script>
+</head>
+<body class="show" data-label="Foto">
+
+<nav class="site-nav" aria-label="Bereiche">
+  <a href="spiel.html">Spiel</a>
+  <a href="mindmaps.html">Mindmaps</a>
+  <a href="praesentation.html">Präsentation</a>
+  <a href="fotos.html" aria-current="page">Fotos</a>
+</nav>
+
+<main class="stage" aria-roledescription="Diashow" aria-label="Fotos aus dem Pflanzprojekt">
+  <h1 class="visually-hidden">Fotos</h1>
+  <div class="slides" id="slides" aria-live="polite"></div>
+  <noscript><p>Zum Anzeigen der Fotos wird JavaScript benötigt.</p></noscript>
+
+  <div class="progress" id="progress" role="progressbar" aria-label="Foto" aria-valuemin="1"></div>
+
+  <button class="arrow prev" id="prev" aria-label="Vorheriges Foto"><span aria-hidden="true">‹</span></button>
+  <button class="arrow next" id="next" aria-label="Nächstes Foto"><span aria-hidden="true">›</span></button>
+</main>
+
+
+</body>
+</html>

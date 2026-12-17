@@ -87,6 +87,7 @@ button {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
+  display: none;
 }
 header {
   display: grid;
@@ -113,6 +114,20 @@ nav {
   width: fit-content;
   max-width: 100%;
   margin-bottom: 36px;
+}
+/* Gemeinsame Navigation: immer oben rechts sichtbar, auch in Vollbild-Ebenen (siehe nav.js) */
+.site-nav {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  z-index: 10;
+  margin: 0;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(6px);
+}
+/* Platz für die feste Navigation über dem Seiteninhalt */
+.wrap {
+  padding-top: 104px;
 }
 nav button,
 nav a {
@@ -328,7 +343,7 @@ nav a[aria-current="page"] {
   background: var(--bg);
 }
 .overlay .wrap {
-  padding-block: 48px 64px;
+  padding-block: 104px 64px;
 }
 .searching {
   min-height: 70vh;

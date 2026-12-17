@@ -108,8 +108,17 @@
     font-size: 1.6rem;
   }
 }
+/* Hier sitzt die Navigation, solange ein Board geöffnet ist */
+.board-nav {
+  display: contents;
+
+  & .site-nav {
+    position: static;
+  }
+}
 .board-ctrl {
   display: flex;
+  margin-inline-start: auto;
   flex-wrap: wrap;
   gap: 12px;
 

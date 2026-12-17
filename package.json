@@ -1,0 +1,13 @@
+{
+  "name": "pflanzenauswahl",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "folien": "node folien.mjs",
+    "sync": "rsync -avz -M--insecure-links --exclude=\".git\" --exclude=\"node_modules/\" . zeitpulse4www:/server/www/philipp/zeitpulse.com/lerngruppe/"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^0.1.80",
+    "pdfjs-dist": "^5.4.0"
+  }
+}
