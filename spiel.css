@@ -18,26 +18,7 @@
   --accent-color: var(--ink);
   --accent-text-color: var(--bg);
   --active-color: var(--ink);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0e0e0e;
-    --surface: #161616;
-    --ink: #f2f2f2;
-    --muted: #9a9a9a;
-    --line: #2c2c2c;
-    --soft: #1e1e1e;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0e0e0e;
-  --surface: #161616;
-  --ink: #f2f2f2;
-  --muted: #9a9a9a;
-  --line: #2c2c2c;
-  --soft: #1e1e1e;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 * {

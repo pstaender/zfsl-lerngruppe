@@ -60,7 +60,7 @@ Fotos, Mindmaps und Logbücher stammen von Schülerinnen und Schülern. Nur Mate
 - Grundlage ist **minimaxCSS** über `vendor/minimaxcss/minimax-starter.css`. Es setzt ohne Klassen gute Vorgaben für semantisches HTML (Typografie, Formulare, Tabellen). Zuerst schauen, was minimaxCSS schon mitbringt, und nur Projektspezifisches ergänzen.
 - Schriften (Inter usw.) nur aus `vendor/minimaxcss/fonts/` laden. Unter `file://` prüfen, ob sie ankommen. Firefox kann lokale Schriftdateien blockieren, daher immer eine Systemschrift als Fallback angeben (`ui-sans-serif, system-ui, sans-serif`).
 - Projektstile in eigenen Dateien (z. B. `spiel.css`). Farben und Abstände über die minimax-Variablen (`--accent-color`, `--accent-text-color`, `--active-color`, `--border-radius`, `--space` …) und die Projektvariablen in `:root` steuern.
-- Gestaltung: Schwarz-Weiß, Farbe kommt nur aus den Pflanzenbildern. Hell- und Dunkelmodus (`prefers-color-scheme`, `data-theme`) müssen beide funktionieren.
+- Gestaltung: Schwarz-Weiß, Farbe kommt nur aus den Pflanzenbildern. Nur Hellmodus: kein Dunkelmodus, `color-scheme: light` in `spiel.css` und `<meta name="color-scheme" content="light">` in allen HTML-Dateien (minimaxCSS schaltet sonst über das Meta-Tag dunkel).
 - Aktuelles CSS: Custom Properties, natives Nesting, `:has()`, `:is()`/`:where()`, Container Queries, logische Eigenschaften (`margin-inline`, `padding-block`), `clamp()`, `color-mix()`, `@layer` wo sinnvoll, Grid/Flexbox mit `gap`.
 - Die Präsentation wird per Beamer gezeigt: große, gut lesbare Schrift, hohe Kontraste, keine kleinen Bedienelemente.
 
